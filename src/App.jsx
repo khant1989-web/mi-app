@@ -34,7 +34,7 @@ export default function App() {
 
   return (
     <main style={{ maxWidth: 480, margin: '40px auto', fontFamily: 'sans-serif' }}>
-      <h1>Prueba React + Supabase</h1>
+      <h1 style={{ fontSize: 32, lineHeight: 1.2 }}>Prueba React + Supabase</h1>
       <form onSubmit={agregar}>
         <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Nueva nota" />
         <button>Agregar</button>
