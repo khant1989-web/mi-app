@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from './supabaseClient'
+import { supabase, faltantes } from './supabaseClient'
 
 export default function App() {
   const [notas, setNotas] = useState([])
@@ -20,7 +20,17 @@ export default function App() {
     else { setTexto(''); cargar() }
   }
 
-  useEffect(() => { cargar() }, [])
+  useEffect(() => { if (supabase) cargar() }, [])
+
+  if (!supabase) {
+    return (
+      <main style={{ maxWidth: 480, margin: '40px auto', fontFamily: 'sans-serif' }}>
+        <h1>Falta configuración</h1>
+        <p>Variables no encontradas en Vercel: <b>{faltantes.join(', ')}</b></p>
+        <p>Agrégalas en Settings → Environment Variables y haz Redeploy.</p>
+      </main>
+    )
+  }
 
   return (
     <main style={{ maxWidth: 480, margin: '40px auto', fontFamily: 'sans-serif' }}>
