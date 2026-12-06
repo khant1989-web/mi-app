@@ -1,11 +1,77 @@
-:root { color-scheme: dark; }
-body { margin: 0; background: #18181b; color: #e4e4e7; font-family: system-ui, sans-serif; }
-main { max-width: 480px; margin: 40px auto; padding: 0 16px; }
-h1 { font-size: 32px; line-height: 1.2; }
-input, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid #3f3f46; }
-input { background: #27272a; color: inherit; }
-button { background: #e4e4e7; color: #18181b; cursor: pointer; }
-button:disabled { opacity: .6; }
-.fila { display: flex; gap: 8px; align-items: center; }
-.error { color: #f87171; }
-.ok { color: #4ade80; }
+/* Paleta Centro Llégate */
+:root {
+  --olive: #606c38;
+  --olive-900: #e2e7d1;
+  --olive-800: #c5d0a3;
+  --forest: #283618;
+  --forest-600: #547133;
+  --cornsilk: #fefae0;
+  --cornsilk-700: #fefced;
+  --clay: #dda15e;
+  --clay-900: #f8ecdf;
+  --copper: #bc6c25;
+  --copper-900: #f6e1cf;
+  --text-color: #283618;
+  --surface-ground: var(--cornsilk);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cornsilk); color: var(--forest); font-family: var(--font-family); font-size: 16px; }
+h1, h2, h3 { color: var(--forest); margin: 0 0 .5rem; line-height: 1.2; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.1rem; }
+a { color: var(--olive); }
+
+/* Estructura */
+.barra { background: var(--forest); color: var(--cornsilk); padding: .6rem 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.barra .marca { font-weight: 700; font-size: 1.15rem; color: var(--cornsilk); text-decoration: none; display: flex; align-items: center; gap: .5rem; }
+.barra nav { display: flex; gap: .25rem; flex-wrap: wrap; flex: 1; }
+.barra nav a { color: var(--olive-900); text-decoration: none; padding: .45rem .8rem; border-radius: 6px; }
+.barra nav a.activo, .barra nav a:hover { background: var(--olive); color: #fff; }
+.barra .quien { font-size: .9rem; color: var(--olive-800); text-align: right; }
+.contenido { max-width: 1100px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+
+/* Bloques */
+.tarjeta { background: #fff; border: 1px solid var(--olive-900); border-radius: 10px; padding: 1.25rem; }
+.rejilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.fila { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.entre { justify-content: space-between; }
+.pila { display: grid; gap: 1rem; }
+.campo { display: grid; gap: .35rem; }
+.campo label { font-weight: 600; font-size: .95rem; }
+.campos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.suave { color: var(--forest-600); font-size: .92rem; }
+.w-full { width: 100%; }
+
+/* Botón grande de inicio */
+.atajo { display: flex; gap: 1rem; align-items: center; text-decoration: none; color: var(--forest);
+  background: #fff; border: 1px solid var(--olive-900); border-radius: 12px; padding: 1.25rem; transition: .15s; }
+.atajo:hover { border-color: var(--olive); box-shadow: 0 4px 14px rgba(40, 54, 24, .08); }
+.atajo i { font-size: 1.8rem; color: #fff; background: var(--olive); border-radius: 10px; padding: .7rem; }
+.atajo b { display: block; font-size: 1.1rem; }
+.cifra { font-size: 2rem; font-weight: 700; color: var(--olive); }
+
+/* Pasos del beneficiario */
+.pasos { display: flex; gap: .5rem; flex-wrap: wrap; }
+.paso { display: flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; background: var(--clay-900); color: var(--copper); font-size: .9rem; }
+.paso.hecho { background: var(--olive-900); color: var(--forest); }
+
+.aviso { background: var(--clay-900); border-left: 4px solid var(--copper); padding: .8rem 1rem; border-radius: 6px; }
+
+/* Ajustes PrimeReact */
+.p-button { font-weight: 600; }
+.p-tabview .p-tabview-panels { background: transparent; padding: 1.25rem 0 0; }
+.p-tabview .p-tabview-nav { background: transparent; }
+.p-tabview .p-tabview-nav li .p-tabview-nav-link { background: transparent; }
+.p-datatable .p-datatable-thead > tr > th { background: var(--cornsilk-700); color: var(--forest); }
+.p-dialog .p-dialog-content .campo { margin-bottom: 1rem; }
+
+@media (max-width: 640px) {
+  .barra .quien { text-align: left; width: 100%; }
+  .contenido { padding: 1rem 16px 3rem; }
+}
+.mr-2 { margin-right: .5rem; }
+.cursor-pointer { cursor: pointer; }
+.p-password.w-full, .p-password.w-full input { width: 100%; }

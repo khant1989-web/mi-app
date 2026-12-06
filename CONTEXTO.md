@@ -6,17 +6,25 @@
 - **Vercel**: despliegue automático en cada push a `main`. URL: https://mi-app-two-chi.vercel.app
 - **GitHub**: https://github.com/khant1989-web/mi-app
 
+## Aplicación: Centro Llégate
+Gestión de beneficiarios (PcD y cuidadores) en 3 sedes. Flujo, roles y decisiones: **`FLUJO-LLEGATE.md`**.
+
 ## Estructura
-- `app/layout.js`, `app/globals.css`: layout y estilos base (tema oscuro, CSS simple, sin librería de UI).
-- `app/login/page.js`: iniciar sesión / registrarse (cliente).
-- `app/notas/page.js` + `actions.js`: notas del usuario (Server Component + Server Actions: agregar, editar, borrar, cerrar sesión).
-- `app/auth/callback/route.js`: recibe el enlace de confirmación del correo.
-- `lib/supabase/client.js`, `server.js`: clientes de Supabase (`@supabase/ssr`).
-- `proxy.js`: renueva la sesión y protege `/notas`.
-- `supabase.sql`, `supabase-auth.sql`: SQL de la base de datos.
+- `app/layout.js`, `app/globals.css`: layout raíz, paleta y estilos.
+- `app/tema/`: tema PrimeReact (Lara Light) con la paleta; se regenera con `node scripts/generar-tema.mjs`.
+- `app/login/page.js`: iniciar sesión / crear cuenta.
+- `app/(app)/layout.js` + `contexto.js`: barra, perfil del usuario, sedes y avisos (`useApp()`).
+- `app/(app)/inicio`, `beneficiarios`, `beneficiarios/nuevo`, `beneficiarios/[id]` (Caracterizacion, Plan, Actividades), `remisiones`, `admin`.
+- `lib/llegate/catalogos.js`: formularios de caracterización, dominios, niveles, componentes.
+- `lib/llegate/util.js`: fechas y mensajes de error.
+- `proxy.js`: renueva la sesión y protege todo salvo `/login` y `/auth`.
+- `supabase-llegate.sql`: base de datos completa (tablas, reglas RLS, flujos, bitácora).
+- `pruebas/`: simulación de Supabase y prueba de permisos en PostgreSQL local.
 
 ## Base de datos
-- Tabla `notas` (id, texto, creado, user_id) con RLS: cada usuario solo ve, crea, edita y borra sus notas.
+- Ver `supabase-llegate.sql` y la sección 5 de `FLUJO-LLEGATE.md`.
+- Pantallas en cliente con PrimeReact 10; la seguridad vive en RLS + funciones (`remitir`, `responder_remision`, `cambiar_estado`, `buscar_documento`).
+- La tabla `notas` (prueba inicial) sigue en la base pero ya no se usa.
 
 ## Decisiones y lecciones
 - Variables públicas (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) van en `.env` dentro del repo: son públicas por diseño. En Vercel, marcar como *Secret* una variable con prefijo público impide que llegue al build.
@@ -24,7 +32,8 @@
 - Supabase Auth → Redirect URLs incluye `https://mi-app-two-chi.vercel.app/**`.
 
 ## Pendiente
-- **Siguiente:** diseño de la app.
+- **Hecho:** diseño y prototipo funcional del Centro Llégate (rama `claude/centro-llegate`).
+- **Siguiente:** validar flujo con los dueños del proceso; ajustar formularios.
 - Después: dominio propio (comprar en Vercel → Settings → Domains; luego actualizar Site URL y Redirect URLs en Supabase).
 
 ## Preferencias del usuario

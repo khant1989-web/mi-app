@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
-// Corre antes de cada página: renueva la sesión y protege /notas
+// Corre antes de cada página: renueva la sesión y protege todo salvo /login y /auth
 export async function proxy(request) {
   let response = NextResponse.next({ request })
 
@@ -23,11 +23,12 @@ export async function proxy(request) {
   const { data: { user } } = await supabase.auth.getUser()
   const ruta = request.nextUrl.pathname
 
-  if (!user && ruta.startsWith('/notas')) {
+  const publica = ruta.startsWith('/login') || ruta.startsWith('/auth')
+  if (!user && !publica) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
   if (user && (ruta === '/login' || ruta === '/')) {
-    return NextResponse.redirect(new URL('/notas', request.url))
+    return NextResponse.redirect(new URL('/inicio', request.url))
   }
   return response
 }
