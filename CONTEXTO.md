@@ -19,6 +19,7 @@ Gestión de beneficiarios (PcD y cuidadores) en 3 sedes. Flujo, roles y decision
 - `lib/llegate/util.js`: fechas y mensajes de error.
 - `proxy.js`: renueva la sesión y protege todo salvo `/login` y `/auth`.
 - `supabase-llegate.sql`: base de datos completa (tablas, reglas RLS, flujos, bitácora).
+- `supabase-datos-prueba.sql` / `supabase-borrar-datos-prueba.sql`: datos ficticios (documentos 90000…, correos @llegate.test; admins con clave Llegate2026).
 - `pruebas/`: simulación de Supabase y prueba de permisos en PostgreSQL local.
 
 ## Base de datos
