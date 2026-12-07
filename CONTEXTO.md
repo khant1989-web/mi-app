@@ -30,10 +30,18 @@ Gestión de beneficiarios (PcD y cuidadores) en 3 sedes. Flujo, roles y decision
 - Variables públicas (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) van en `.env` dentro del repo: son públicas por diseño. En Vercel, marcar como *Secret* una variable con prefijo público impide que llegue al build.
 - `vercel.json` fuerza el framework `nextjs`.
 - Supabase Auth → Redirect URLs incluye `https://mi-app-two-chi.vercel.app/**`.
+- "Código vanilla" para el usuario = funciones estándar y JS sencillo, sin TypeScript (se mantiene Next.js como base).
+- Trabajo en rama `claude/...` → vista previa de Vercel → fusionar a `main` cuando el usuario lo apruebe.
+- **Cuentas (validación):** el correo gratuito de Supabase permite ~2 correos/hora ("email rate limit exceeded").
+  Crear cuentas a mano: Authentication → Users → Add user (marcar *Auto Confirm User*), luego asignar sede/rol en Administración → Usuarios.
+  Si sale "Email not confirmed": `update auth.users set email_confirmed_at = now() where email = '...';`
+  Clave olvidada: `update auth.users set encrypted_password = extensions.crypt('clave', extensions.gen_salt('bf')) where email = '...';`
+- Talento humano ≠ cuenta de acceso: solo es la lista de responsables de compromisos.
 
 ## Pendiente
-- **Hecho:** diseño y prototipo funcional del Centro Llégate (rama `claude/centro-llegate`).
-- **Siguiente:** validar flujo con los dueños del proceso; ajustar formularios.
+- **Hecho:** prototipo del Centro Llégate en producción (SQL ejecutado, superadmin y un profesional funcionando).
+- **Siguiente:** validar flujo con los dueños del proceso (`FLUJO-LLEGATE.md`); ajustar formularios en `lib/llegate/catalogos.js`.
+- Mejoras anotadas: traducir al español los errores de inicio de sesión de Supabase; reportes por sede/componente; editar/anular actividades; correo propio (SMTP) antes de la versión final.
 - Después: dominio propio (comprar en Vercel → Settings → Domains; luego actualizar Site URL y Redirect URLs en Supabase).
 
 ## Preferencias del usuario
